@@ -1,0 +1,509 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.fifa-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: #061329;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+/* SIDEBAR */
+.fifa-sidebar {
+  width: 235px;
+  min-width: 235px;
+  background: #07162d;
+  border-right: 1px solid #172d4d;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.fifa-logo {
+  text-align: center;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #25405e;
+}
+
+.logo-ball {
+  font-size: 65px;
+}
+
+.fifa-logo h2 {
+  font-size: 27px;
+  font-style: italic;
+  margin: 5px 0;
+}
+
+.fifa-logo h2 span {
+  color: #25e75c;
+}
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.sidebar-links a {
+  text-decoration: none;
+  color: #dce6f4;
+  padding: 14px 13px;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.sidebar-links a:hover,
+.sidebar-links a.active {
+  background: linear-gradient(100deg, #13a94a, #087b3a);
+  color: white;
+  transform: translateX(4px);
+  box-shadow: 0 5px 18px #12c75a35;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  text-align: center;
+  padding-top: 30px;
+  color: #a9bad0;
+}
+
+.sidebar-trophy {
+  font-size: 90px;
+  filter: drop-shadow(0 0 15px #19df5c);
+}
+
+/* MAIN */
+.fifa-main {
+  flex: 1;
+  min-width: 0;
+  padding: 0 18px;
+  background: radial-gradient(ellipse at bottom left, #073b31, transparent 35%),
+              #061329;
+}
+
+/* TOPBAR */
+.fifa-topbar {
+  height: 82px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1b3150;
+  gap: 20px;
+}
+
+.search-box {
+  width: 55%;
+  max-width: 650px;
+  display: flex;
+  align-items: center;
+  background: #0d2142;
+  border: 1px solid #304b70;
+  border-radius: 30px;
+  padding: 11px 18px;
+}
+
+.search-box span {
+  font-size: 23px;
+  margin-right: 12px;
+}
+
+.search-box input {
+  width: 100%;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-box input::placeholder {
+  color: #a9bad0;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.notification {
+  font-size: 23px;
+}
+
+.admin-avatar {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: #174b55;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+/* HERO */
+.fifa-hero {
+  min-height: 290px;
+  margin-top: 18px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 35px 55px;
+  background:
+    linear-gradient(90deg, #031323 2%, #031323dd 30%, transparent 85%),
+    url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1600")
+    center 48% / cover no-repeat;
+  border: 1px solid #244466;
+  box-shadow: 0 10px 30px #0005;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-text > span {
+  color: #2bea69;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero-text h1 {
+  font-size: clamp(28px, 3.3vw, 46px);
+  line-height: 1.12;
+  margin: 12px 0;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.hero-text h1 span {
+  color: #2bea69;
+}
+
+.hero-text p {
+  color: #e0e9f5;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.hero-btn {
+  display: inline-block;
+  margin-top: 10px;
+  background: linear-gradient(100deg, #49ef70, #13c84e);
+  color: #06251a;
+  text-decoration: none;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 20px #29ed6c80;
+}
+
+/* STATISTICS */
+.fifa-statistics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.fifa-stat {
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #ffffff20;
+  transition: 0.3s;
+}
+
+.fifa-stat:hover {
+  transform: translateY(-5px);
+}
+
+.green-stat {
+  background: linear-gradient(120deg, #064b3c, #06352e);
+}
+
+.blue-stat {
+  background: linear-gradient(120deg, #123d75, #10264c);
+}
+
+.purple-stat {
+  background: linear-gradient(120deg, #46236c, #261a51);
+}
+
+.orange-stat {
+  background: linear-gradient(120deg, #744321, #392b2a);
+}
+
+.stat-icon {
+  font-size: 40px;
+}
+
+.fifa-stat h2 {
+  font-size: 33px;
+  margin: 0 0 4px;
+}
+
+.fifa-stat p {
+  margin: 0;
+  color: #dce6f4;
+  font-size: 14px;
+}
+
+/* CONTENT */
+.fifa-content {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(230px, 0.8fr);
+  gap: 17px;
+  margin-top: 20px;
+}
+
+.upcoming-panel,
+.top-leagues-panel {
+  background: #0c1c35;
+  border: 1px solid #263c5a;
+  border-radius: 15px;
+  padding: 18px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.panel-heading h2,
+.top-leagues-panel h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.panel-heading a {
+  text-decoration: none;
+  background: #087e39;
+  color: white;
+  padding: 10px 17px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.panel-heading a:hover {
+  background: #17c653;
+}
+
+.match-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fifa-match {
+  overflow: hidden;
+  background: #0d2946;
+  border: 1px solid #345371;
+  border-radius: 13px;
+  transition: 0.3s;
+}
+
+.fifa-match:hover {
+  transform: translateY(-5px);
+  border-color: #24df66;
+}
+
+.match-stadium {
+  min-height: 170px;
+  padding: 25px 8px 15px;
+  background:
+    linear-gradient(#07172b55, #07172bdb),
+    url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=700")
+    center / cover;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+}
+
+.match-team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.match-team img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  background: #fff;
+  padding: 5px;
+  border-radius: 50%;
+}
+
+.team-placeholder {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+}
+
+.match-team strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.match-vs {
+  font-size: 18px;
+  font-weight: 900;
+  color: #54ed77;
+}
+
+.match-date {
+  padding: 13px 8px;
+  font-size: 12px;
+  text-align: center;
+  color: #dce6f4;
+}
+
+/* LEAGUES */
+.top-leagues-panel h2 {
+  margin-bottom: 18px;
+}
+
+.league-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+  padding: 14px 5px;
+  border-bottom: 1px solid #233751;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.league-item:hover {
+  color: #42ec70;
+  padding-left: 10px;
+}
+
+.league-icon {
+  font-size: 25px;
+}
+
+.league-arrow {
+  margin-left: auto;
+  color: #8da4bd;
+  font-size: 24px;
+}
+
+.no-match {
+  color: #b6c6d8;
+  text-align: center;
+  padding: 25px 5px;
+}
+
+/* FOOTER */
+.fifa-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid #203650;
+  margin-top: 25px;
+  padding: 18px 5px;
+  color: #aabbd0;
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .fifa-statistics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fifa-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 750px) {
+  .fifa-sidebar {
+    width: 75px;
+    min-width: 75px;
+    padding: 15px 7px;
+  }
+
+  .fifa-logo h2 {
+    font-size: 12px;
+  }
+
+  .logo-ball {
+    font-size: 35px;
+  }
+
+  .sidebar-links a {
+    font-size: 0;
+    text-align: center;
+  }
+
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .fifa-main {
+    padding: 0 10px;
+  }
+
+  .fifa-hero {
+    padding: 25px;
+    min-height: 250px;
+  }
+
+  .match-list {
+    grid-template-columns: 1fr;
+  }
+
+  .fifa-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .fifa-statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .search-box {
+    width: 65%;
+  }
+
+  .admin-profile strong {
+    display: none;
+  }
+
+  .hero-text h1 {
+    font-size: 27px;
+  }
+}
